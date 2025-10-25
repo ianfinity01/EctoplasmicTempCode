@@ -1,0 +1,5 @@
+return {
+	"MissionRadar",
+	"Terminal",
+	"Settings"
+}

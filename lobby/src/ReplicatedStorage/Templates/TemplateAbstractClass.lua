@@ -1,0 +1,26 @@
+--!strict
+-- SERVICES
+local ReplicatedStorage = game:GetService('ReplicatedStorage')
+
+-- CLASSES
+local ParentClass = require(ReplicatedStorage.BaseClass)
+
+local TemplateClass = {}
+TemplateClass.__index = TemplateClass
+
+setmetatable(TemplateClass, ParentClass)
+
+-- TYPE DEF
+export type Class = typeof(setmetatable({}::{
+	
+}, TemplateClass)) & ParentClass.Class
+
+function TemplateClass.new(): Class
+	error(`Attempt to create object of abstract class {script.Name}.`)
+end
+
+function TemplateClass._init(self: Class)
+	ParentClass._init(self)
+end
+
+return TemplateClass
